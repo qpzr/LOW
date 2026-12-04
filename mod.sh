@@ -17,8 +17,7 @@ sed -i 's/LEDE/G-DOCK/g' package/kernel/mac80211/files/lib/wifi/mac80211.sh
 #sed -i 's/LUCI_EXTRA_DEPENDS/d' feeds/luci/applications/luci-app-adguardhome/Makefile
 
 echo '去吧皮卡丘'
-rm -cf ./include/toplevel.mk
-wget -N https://raw.githubusercontent.com/immortalwrt/immortalwrt/refs/heads/master/include/toplevel.mk -p include/
+
 cd package
 echo 'luci-app-AdGuardHome'
 rm -rf ../feeds/luci/applications/luci-app-adguardhome
