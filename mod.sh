@@ -22,7 +22,7 @@ wget -N https://raw.githubusercontent.com/immortalwrt/immortalwrt/refs/heads/mas
 cd package
 echo 'luci-app-AdGuardHome'
 rm -rf ../feeds/luci/applications/luci-app-adguardhome
-git clone https://github.com/JaneCCP/luci-app-adguardhome luci-app-adguardhome
+git clone https://github.com/terrytyc/luci-app-adguardhome luci-app-adguardhome
 #git clone https://github.com/Lienol/openwrt-package 1 
 #mv -f ./1/other/luci-app-adguardhome ./luci-app-adguardhome
 #rm -rf ./1
