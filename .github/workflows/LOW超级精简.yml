@@ -50,6 +50,8 @@ jobs:
       run: |
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
         chmod +x $DIY_P1_SH
+        rm -cf openwrt/include/toplevel.mk
+        toplevel.mk mv openwrt/include/toplevel.mk
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P1_SH
         
