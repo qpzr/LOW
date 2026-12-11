@@ -19,9 +19,9 @@ sed -i 's/LEDE/G-DOCK/g' package/kernel/mac80211/files/lib/wifi/mac80211.sh
 echo '去吧皮卡丘'
 
 cd package
-echo 'luci-app-AdGuardHome'
-rm -rf ../feeds/luci/applications/luci-app-adguardhome
-git clone https://github.com/terrytyc/luci-app-adguardhome luci-app-adguardhome
+#echo 'luci-app-AdGuardHome'
+#rm -rf ../feeds/luci/applications/luci-app-adguardhome
+#git clone https://github.com/terrytyc/luci-app-adguardhome luci-app-adguardhome
 #git clone https://github.com/Lienol/openwrt-package 1 
 #mv -f ./1/other/luci-app-adguardhome ./luci-app-adguardhome
 #rm -rf ./1
