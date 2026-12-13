@@ -39,9 +39,13 @@ jobs:
     
     - name: Download package
       id: package
-      run: |
+      run: |      
+        set -e
+        pwd
+        test -s .config
         cd openwrt
         make defconfig
+        grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         make download -j8
         find dl -size -1024c -exec ls -l {} \;
         find dl -size -1024c -exec rm -f {} \;
