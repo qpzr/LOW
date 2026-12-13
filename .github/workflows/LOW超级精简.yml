@@ -49,10 +49,7 @@ jobs:
     - name: Load custom configuration
       run: |
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
-        set -e
-        pwd
         test -s .config
-        make defconfig
         grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         chmod +x $DIY_P1_SH
         cd openwrt
