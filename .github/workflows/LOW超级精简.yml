@@ -40,7 +40,6 @@ jobs:
     - name: Download package
       id: package
       run: |      
-        set -e
         pwd
         test -s .config
         cd openwrt
