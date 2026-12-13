@@ -41,6 +41,8 @@ jobs:
       id: package
       run: |      
         cd openwrt
+        test -s .config
+        grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         make defconfig
         make download -j8
         find dl -size -1024c -exec ls -l {} \;
@@ -49,8 +51,6 @@ jobs:
     - name: Load custom configuration
       run: |
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
-        test -s .config
-        grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         chmod +x $DIY_P1_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P1_SH
