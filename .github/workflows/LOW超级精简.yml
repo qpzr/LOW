@@ -40,7 +40,6 @@ jobs:
     - name: Download package
       id: package
       run: |      
-        pwd
         test -s .config
         cd openwrt
         make defconfig
