@@ -41,6 +41,9 @@ jobs:
       id: package
       run: |
         cd openwrt
+        set -e
+        pwd
+        test -s .config
         make defconfig
         grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         make download -j8
