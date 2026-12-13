@@ -29,7 +29,7 @@ jobs:
     - name: Clone source code
       run: |
         git clone $REPO_URL -b $REPO_BRANCH openwrt
-#        sed -i '/helloworld/d' openwrt/feeds.conf.default
+        sed -i '/helloworld/d' openwrt/feeds.conf.default
 #        sed -i '/video/d' openwrt/feeds.conf.default
     - name: Update feeds
       run: cd openwrt && ./scripts/feeds update -a
@@ -41,7 +41,6 @@ jobs:
       id: package
       run: |      
         cd openwrt
-        test -s .config
         grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         make defconfig
         make download -j8
