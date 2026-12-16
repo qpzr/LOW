@@ -41,7 +41,9 @@ jobs:
 
     - name: Generate configuration file
       run: |   
+        chmod +x $DIY_P2_SH
         cd openwrt
+        $GITHUB_WORKSPACE/$DIY_P2_SH
         make defconfig
         
     - name: Download package
@@ -54,7 +56,6 @@ jobs:
  
     - name: Load custom configuration
       run: |
-        [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
         chmod +x $DIY_P1_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P1_SH
