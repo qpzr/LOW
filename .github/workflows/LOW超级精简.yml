@@ -42,12 +42,107 @@ jobs:
       run: |      
         cd openwrt
         cat > .config <<'CONFIG'
+        #
+        # 机型选择
+        #
         CONFIG_TARGET_ipq40xx=y
         CONFIG_TARGET_ipq40xx_generic=y
         CONFIG_TARGET_ipq40xx_generic_DEVICE_p2w_r619ac-128m=y
+        CONFIG_PACKAGE_ipv6helper=y
+        CONFIG_PACKAGE_autosamba is not set
+        CONFIG_PACKAGE_luci-app-samba4 is not set
+        CONFIG_PACKAGE_samba4 is not set
+        CONFIG_PACKAGE_samba36-server is not set
+        CONFIG_PACKAGE_luci-app-cifs-mount is not set
+        CONFIG_PACKAGE_luci-app-cifsd is not set
+        CONFIG_PACKAGE_automount is not set
+        CONFIG_PACKAGE_kmod-fs-qntfs is not set
+        CONFIG_PACKAGE_kmod-scsi-core is not set
+        CONFIG_PACKAGE_kmod-fs-exfat is not set
+        CONFIG_PACKAGE_kmod-fs-ext4 is not set
+        CONFIG_PACKAGE_ntfs-3g is not set
+        CONFIG_PACKAGE_kmod-fs-vfat is not set
+        CONFIG_PACKAGE_kmod-fuse is not set
+        CONFIG_PACKAGE_kmod-mtd-rw is not set
+        CONFIG_PACKAGE_kmod-mmc is not set
+        CONFIG_PACKAGE_kmod-sdhci is not set
+        CONFIG_PACKAGE_kmod-mmc-spi is not set
+        CONFIG_PACKAGE_kmod-usb-core is not set
+        CONFIG_PACKAGE_kmod-usb-dwc3 is not set
+        CONFIG_PACKAGE_kmod-usb-dwc3-qcom is not set
+        CONFIG_PACKAGE_kmod-usb-dwc3-of-simple is not set
+        CONFIG_PACKAGE_kmod-usb-ehci is not set
+        CONFIG_PACKAGE_kmod-usb-ohci is not set
+        CONFIG_PACKAGE_kmod-usb-printer is not set
+        CONFIG_PACKAGE_kmod-usb-storage is not set
+        CONFIG_PACKAGE_kmod-usb-storage-extras is not set
+        CONFIG_PACKAGE_kmod-usb-uhci is not set
+        CONFIG_PACKAGE_kmod-usb2 is not set
+        CONFIG_PACKAGE_kmod-usb3 is not set
+        CONFIG_PACKAGE_luci-theme-argon=y
+        CONFIG_PACKAGE_luci-theme-netgear=n        
+        CONFIG_PACKAGE_luci-app-adguardhome=y
+        CONFIG_PACKAGE_luci-app-ramfree=y
+        CONFIG_PACKAGE_luci-app-firewall=y
+        CONFIG_PACKAGE_luci-app-cpufreq=y
+        CONFIG_USE_APK=y
+        CONFIG_LUCI_LANG_zh_Hans=y
+        CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
+        CONFIG_PACKAGE_luci-app-upnp=y
+        CONFIG_PACKAGE_bash=n
+        CONFIG_PACKAGE_bind-host=n
+        CONFIG_PACKAGE_ddns-scripts=n
+        CONFIG_PACKAGE_ddns-scripts_dnspod=n
+        CONFIG_PACKAGE_luci-app-ddns=n
+        CONFIG_PACKAGE_luci-app-ddns-go=n
+        CONFIG_PACKAGE_luci-app-mwan3=n
+        CONFIG_PACKAGE_luci-app-syncdial=n
+        CONFIG_PACKAGE_luci-app-ttyd=n
+        CONFIG_PACKAGE_lscpu=n
+        CONFIG_PACKAGE_luci-app-uhttpd=n
+        CONFIG_PACKAGE_luci-app-openvpn-server=n
+        CONFIG_PACKAGE_luci-app-wifischedule=n
+        CONFIG_PACKAGE_luci-app-wechatpush=n
+        CONFIG_PACKAGE_luci-app-webadmin is not set
+        CONFIG_PACKAGE_luci-app-jd-dailybonus is not set
+        CONFIG_PACKAGE_uugamebooster is not set
+        CONFIG_PACKAGE_luci-app-uugamebooster is not set
+        CONFIG_PACKAGE_luci-app-nlbwmon is not set
+        CONFIG_PACKAGE_luci-app-accesscontrol is not set
+        CONFIG_PACKAGE_luci-app-adbyby-plus is not set
+        CONFIG_PACKAGE_luci-app-arpbind is not set
+        CONFIG_PACKAGE_luci-app-dnsforwarder is not set
+        CONFIG_PACKAGE_luci-app-filetransfer is not set
+        CONFIG_PACKAGE_luci-app-frpc is not set
+        CONFIG_PACKAGE_luci-app-frps is not set
+        CONFIG_PACKAGE_luci-app-mwan3helper is not set
+        CONFIG_PACKAGE_luci-app-usb-printer is not set
+        CONFIG_PACKAGE_luci-app-v2ray-server is not set
+        CONFIG_PACKAGE_luci-app-vlmcsd is not set
+        CONFIG_PACKAGE_luci-app-vsftpd is not set
+        CONFIG_PACKAGE_luci-app-xlnetacc is not set
+        CONFIG_PACKAGE_luci-app-zerotier is not set
+        CONFIG_PACKAGE_qBittorrent is not set
+        CONFIG_PACKAGE_luci-app-qbittorrent is not set
+        CONFIG_PACKAGE_UnblockNeteaseMusic is not set
+        CONFIG_PACKAGE_UnblockNeteaseMusicGo is not set
+        CONFIG_PACKAGE_luci-app-unblockmusic is not set
+        CONFIG_PACKAGE_ddns-scripts_aliyun is not set
+        CONFIG_PACKAGE_block-mount is not set
+        CONFIG_PACKAGE_luci-app-wol is not set
+        CONFIG_PACKAGE_luci-app-etherwake is not set
+        CONFIG_PACKAGE_luci-app-pptp-server is not set
+        CONFIG_PACKAGE_luci-app-ipsec-vpnd is not set
+        CONFIG_PACKAGE_luci-app-softethervpn is not set
+        CONFIG_PACKAGE_tcpping is not set
+        CONFIG_PACKAGE_coremark is not set
+        CONFIG_PACKAGE_openssh-sftp-server is not set
+        CONFIG_PACKAGE_fdisk is not set
+        CONFIG_PACKAGE_mount-utils is not set
+        CONFIG_PACKAGE_nano is not set
+        CONFIG_PACKAGE_htop is not set
         CONFIG
         make defconfig
-        grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         
     - name: Download package
       id: package
