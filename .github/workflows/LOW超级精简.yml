@@ -9,6 +9,7 @@ env:
   REPO_BRANCH: master
   CONFIG_FILE: gdock128.config
   DIY_P1_SH: mod.sh
+  DIY_P2_SH: config.sh
   TZ: Asia/Shanghai
 
 jobs:
@@ -39,8 +40,10 @@ jobs:
       run: cd openwrt && ./scripts/feeds install -a
 
     - name: Generate configuration file
-      run: |      
+      run: |   
+        chmod +x $DIY_P2_SH
         cd openwrt
+        $GITHUB_WORKSPACE/$DIY_P2_SH
         make defconfig
         
     - name: Download package
