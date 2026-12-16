@@ -41,6 +41,11 @@ jobs:
     - name: Generate configuration file
       run: |      
         cd openwrt
+        cat > .config <<'CONFIG'
+        CONFIG_TARGET_ipq40xx=y
+        CONFIG_TARGET_ipq40xx_generic=y
+        CONFIG_TARGET_ipq40xx_generic_DEVICE_p2w_r619ac-128m=y
+        CONFIG
         make defconfig
         grep -E "^CONFIG_(HAVE_DOT_CONFIG|TARGET_ipq40xx.*)=y" .config
         
@@ -54,7 +59,6 @@ jobs:
  
     - name: Load custom configuration
       run: |
-        [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
         chmod +x $DIY_P1_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P1_SH
