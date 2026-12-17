@@ -41,8 +41,10 @@ jobs:
 
     - name: Generate configuration file
       run: |   
+        chmod +x $DIY_P1_SH
         chmod +x $DIY_P2_SH
         cd openwrt
+        $GITHUB_WORKSPACE/$DIY_P1_SH
         $GITHUB_WORKSPACE/$DIY_P2_SH
         make defconfig
         
@@ -53,13 +55,7 @@ jobs:
         make download -j24
         find dl -size -1024c -exec ls -l {} \;
         find dl -size -1024c -exec rm -f {} \;
- 
-    - name: Load custom configuration
-      run: |
-        chmod +x $DIY_P1_SH
-        cd openwrt
-        $GITHUB_WORKSPACE/$DIY_P1_SH
-        
+                
     - name: Compile the firmware
       id: compile
       run: |
