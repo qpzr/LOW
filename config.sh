@@ -19,6 +19,7 @@ CONFIG_PACKAGE_kmod-usb3=n
 # 主题
 #
 CONFIG_PACKAGE_luci-theme-argon=y
+CONFIG_PACKAGE_luci-app-argon-config=y
 CONFIG_PACKAGE_luci-theme-design=n
 CONFIG_PACKAGE_luci-app-design-config=n
 #
