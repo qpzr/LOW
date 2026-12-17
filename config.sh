@@ -1,3 +1,4 @@
+echo '修改自定义.config设置'
 cat > .config <<'CONFIG'
 CONFIG_TARGET_ipq40xx=y
 CONFIG_TARGET_ipq40xx_generic=y
