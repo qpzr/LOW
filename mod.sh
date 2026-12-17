@@ -1,5 +1,7 @@
 #!/bin/bash
-#
+# 产品定制：在 feeds 安装完成之后、加载 .config 之前，于 OpenWrt 源码根目录执行。
+# 第三方仓库 clone 到 package/（软件包）或 tmp/sources/（只用其中的脚本），release 说明会记录它们的提交。
+
 echo '修改机器名称'
 sed -i 's/LEDE/G-DOCK/g' package/base-files/files/bin/config_generate
  
