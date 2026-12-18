@@ -22,7 +22,7 @@ echo '去吧皮卡丘'
 
 cd package
 echo 'luci-app-AdGuardHome'
-rm -rf net/adguardhome
+rm -rf ./net/adguardhome
 rm -rf ../feeds/luci/applications/luci-app-adguardhome
 git clone https://github.com/terrytyc/luci-app-adguardhome luci-app-adguardhome
 #git clone https://github.com/Lienol/openwrt-package 1 
