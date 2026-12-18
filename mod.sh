@@ -23,11 +23,11 @@ echo '去吧皮卡丘'
 cd package
 echo 'luci-app-AdGuardHome'
 rm -rf ../feeds/luci/applications/luci-app-adguardhome
-git clone https://github.com/terrytyc/luci-app-adguardhome ../feeds/luci/applications/luci-app-adguardhome
+git clone https://github.com/terrytyc/luci-app-adguardhome luci-app-adguardhome
 #git clone https://github.com/Lienol/openwrt-package 1 
 #mv -f ./1/other/luci-app-adguardhome ./luci-app-adguardhome
 #rm -rf ./1
 
 echo '最新argon主题'
 rm -rf ../feeds/luci/themes/luci-theme-argon
-git clone https://github.com/jerrykuku/luci-theme-argon ../feeds/luci/themes/luci-theme-argon
+git clone https://github.com/jerrykuku/luci-theme-argon luci-theme-argon
